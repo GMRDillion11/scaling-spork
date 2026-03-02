@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITS REAL LIL'VRO</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#000000,#0f2027,#203a43,#2c5364);
+background-size:400% 400%;
+animation:sky 15s ease infinite;
+color:white;
+}
+
+@keyframes sky{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* GLASS CARD */
+.card{
+position:relative;
+padding:40px 60px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.05);
+box-shadow:0 0 40px rgba(255,75,92,0.2);
+z-index:5;
+}
+
+/* TEXT */
+h1{
+font-size:3.5em;
+letter-spacing:4px;
+text-align:center;
+background:linear-gradient(90deg,#ff4b5c,#ffffff,#ff4b5c);
+background-size:200%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 4s linear infinite,pulse 2s ease-in-out infinite;
+text-shadow:0 0 30px rgba(255,75,92,0.4);
+}
+
+@keyframes shine{
+0%{background-position:0%;}
+100%{background-position:200%;}
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.07);}
+}
+
+/* STARS */
+.layer{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:.8;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;transform:scale(1);}
+50%{opacity:1;transform:scale(1.6);}
+}
+
+/* HEARTS / ROSES */
+.heart{
+position:absolute;
+font-size:14px;
+color:#ff4b5c;
+animation:float 6s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(.5);}
+100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* CLICK SPARKS */
+.spark{
+position:absolute;
+width:6px;
+height:6px;
+background:#fff;
+border-radius:50%;
+pointer-events:none;
+animation:explode 0.6s ease-out forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layer" id="stars"></div>
+<div class="layer" id="hearts"></div>
+
+<div class="card">
+<h1>ITS REAL LIL'VRO 🥀🥀</h1>
+</div>
+
+<!-- MUSIC READY -->
+<!--
+<audio id="bgm" autoplay loop>
+<source src="your-music.mp3" type="audio/mpeg">
+</audio>
+-->
+
+<script>
+
+// STARS
+const starLayer=document.getElementById("stars");
+for(let i=0;i<200;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.top=Math.random()*100+"%";
+s.style.left=Math.random()*100+"%";
+s.style.animationDuration=(Math.random()*3+1)+"s";
+starLayer.appendChild(s);
+}
+
+// HEARTS / ROSES
+const heartLayer=document.getElementById("hearts");
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="🥀";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(Math.random()*10+10)+"px";
+heartLayer.appendChild(h);
+
+setTimeout(()=>h.remove(),6000);
+},500);
+
+// CLICK SPARK EFFECT
+document.addEventListener("click",(e)=>{
+if(navigator.vibrate) navigator.vibrate(30);
+
+for(let i=0;i<15;i++){
+let sp=document.createElement("div");
+sp.className="spark";
+sp.style.left=e.clientX+"px";
+sp.style.top=e.clientY+"px";
+
+let x=(Math.random()-0.5)*200+"px";
+let y=(Math.random()-0.5)*200+"px";
+
+sp.style.setProperty('--x',x);
+sp.style.setProperty('--y',y);
+
+document.body.appendChild(sp);
+setTimeout(()=>sp.remove(),600);
+}
+});
+
+</script>
+
+</body>
+</html>
